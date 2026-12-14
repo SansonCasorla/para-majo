@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Majo — Feliz Cumpleaños</title>
+
+    <!-- Tailwind CSS para utilidades de layout responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tipografías artesanales y editoriales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Confeti cálido -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF5EE',
+                        paperDark: '#F1E8DC',
+                        ink: '#1E222D',
+                        inkMuted: '#5A6173',
+                        terracotta: '#C81D25',
+                        terracottaDark: '#99141B',
+                        spiderBlue: '#1D3557',
+                        amberGlow: '#E6A145',
+                        sage: '#457B9D',
+                        waxRed: '#B5171E'
+                    },
+                    fontFamily: {
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                        sans: ['"DM Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+         * TEXTURA DE PAPEL CÓMIC / DIARIO ÍNTIMO DE MAJO
+         * ===================================================================== */
+        body {
+            background-color: #FAF5EE;
+            color: #1E222D;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(rgba(200, 29, 37, 0.045) 1px, transparent 0),
+                radial-gradient(rgba(29, 53, 87, 0.045) 1px, transparent 0);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+        }
+
+        /* =====================================================================
+         * ESCENA DE LA TORTA Y LUZ DE VELAS (SECCIÓN 1)
+         * ===================================================================== */
+        .candle-scene {
+            transition: background 1.6s ease, color 1.2s ease;
+        }
+
+        .candle-scene.lit-mode {
+            background: radial-gradient(circle at 50% 45%, #23334D 0%, #141D2E 58%, #0B101B 100%);
+            color: #FAF5EE;
+        }
+
+        .candle-scene.wished-mode {
+            background: radial-gradient(circle at 50% 35%, #FFFDF9 0%, #FAF5EE 65%, #EFE6DA 100%);
+            color: #1E222D;
+        }
+
+        .candle-halo {
+            background: radial-gradient(circle, rgba(255, 196, 107, 0.34) 0%, rgba(217, 155, 82, 0.12) 45%, transparent 72%);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+        .wished-mode .candle-halo {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-1.5deg); opacity: 0.96; }
+            25% { transform: translateX(-50%) scale(1.05, 0.96) rotate(1.5deg); opacity: 1; }
+            50% { transform: translateX(-50%) scale(0.96, 1.06) rotate(-1deg); opacity: 0.92; }
+            75% { transform: translateX(-50%) scale(1.03, 0.98) rotate(2deg); opacity: 0.98; }
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 24px;
+            background: radial-gradient(ellipse at bottom, #FFF9D6 0%, #FFD166 45%, #F77F00 85%, transparent 100%);
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            box-shadow: 0 0 14px 4px rgba(255, 193, 77, 0.65), 0 0 28px 8px rgba(247, 127, 0, 0.3);
+            animation: flicker 1.6s infinite ease-in-out;
+            transform-origin: bottom center;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .candle.extinguished .flame {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.1);
+            animation: none;
+        }
+
+        @keyframes smokeRise {
+            0% {
+                opacity: 0.75;
+                transform: translate(-50%, 0) scale(0.6) rotate(0deg);
+            }
+            50% {
+                opacity: 0.45;
+                transform: translate(-35%, -24px) scale(1.2) rotate(12deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-65%, -52px) scale(1.8) rotate(-10deg);
+            }
+        }
+
+        .smoke {
+            position: absolute;
+            bottom: 102%;
+            left: 50%;
+            width: 8px;
+            height: 22px;
+            background: radial-gradient(circle, rgba(230, 225, 220, 0.7) 0%, transparent 75%);
+            border-radius: 50%;
+            filter: blur(2.5px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .candle.extinguished .smoke {
+            animation: smokeRise 2.2s ease-out forwards;
+        }
+
+        /* =====================================================================
+         * TOCADISCOS / VINILO GIRATORIO EDICIÓN SPIDER-MAN (SECCIÓN 2)
+         * ===================================================================== */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vinyl-disc {
+            background:
+                radial-gradient(circle at center, #F4ECE1 0 16%, #C81D25 16.5% 31%, #1D3557 31.5% 33.5%, #16181F 34% 100%);
+            box-shadow: 0 14px 30px rgba(29, 53, 87, 0.25), inset 0 0 0 2px rgba(255,255,255,0.08);
+            animation: spinVinyl 9s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl-grooves {
+            background: repeating-radial-gradient(
+                circle at center,
+                rgba(255, 255, 255, 0.04) 0px,
+                rgba(255, 255, 255, 0.04) 1px,
+                transparent 1px,
+                transparent 5px
+            );
+        }
+
+        .turntable-playing .vinyl-disc {
+            animation-play-state: running;
+        }
+
+        .tonearm {
+            transform-origin: 22px 22px;
+            transform: rotate(-28deg);
+            transition: transform 0.85s cubic-bezier(0.34, 1.3, 0.64, 1);
+        }
+        .turntable-playing .tonearm {
+            transform: rotate(-4deg);
+        }
+
+        /* =====================================================================
+         * POLAROIDS VOLTEABLES EN 3D Y WASHI TAPE (SECCIÓN 3)
+         * ===================================================================== */
+        .polaroid-scene {
+            perspective: 1100px;
+        }
+
+        .polaroid-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.34, 1.35, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .polaroid-scene.flipped .polaroid-inner {
+            transform: rotateY(180deg);
+        }
+
+        .polaroid-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .polaroid-back {
+            transform: rotateY(180deg);
+            background-color: #F7EFE4;
+        }
+
+        .washi-tape {
+            background: rgba(200, 29, 37, 0.36);
+            backdrop-filter: blur(1px);
+            box-shadow: 0 1px 3px rgba(30, 34, 45, 0.1);
+            border-left: 1px dashed rgba(255,255,255,0.55);
+            border-right: 1px dashed rgba(255,255,255,0.55);
+        }
+        .washi-tape-blue {
+            background: rgba(29, 53, 87, 0.34);
+            backdrop-filter: blur(1px);
+            box-shadow: 0 1px 3px rgba(30, 34, 45, 0.1);
+            border-left: 1px dashed rgba(255,255,255,0.55);
+            border-right: 1px dashed rgba(255,255,255,0.55);
+        }
+
+        /* =====================================================================
+         * CARTA EN PAPEL RAYADO Y SOBRE DE LACRE (SECCIÓN 4)
+         * ===================================================================== */
+        .lined-paper {
+            background-color: #FFFDF9;
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(200, 29, 37, 0.14) 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+        }
+
+        .envelope-flap-art {
+            clip-path: polygon(0 0, 50% 62%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .envelope-opened .envelope-flap-art {
+            transform: rotateX(180deg);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #E2D5C5;
+            height: 5px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            margin-top: -5px;
+            background-color: #C81D25;
+            height: 15px;
+            width: 15px;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(43, 35, 29, 0.25);
+        }
+
+        .fade-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-ink">
+
+    <!-- Lienzo interactivo de telarañas al tocar/hacer clic en cualquier lugar -->
+    <canvas id="web-shooter-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 1: LA TORTA DE CUMPLEAÑOS ARÁCNIDA INTERACTIVA                -->
+    <!-- ===================================================================== -->
+    <section id="candle-hero" class="candle-scene lit-mode relative min-h-screen flex flex-col items-center justify-center px-4 py-12 text-center select-none overflow-hidden">
+
+        <!-- Telarañas decorativas en las esquinas superiores -->
+        <svg class="pointer-events-none absolute top-0 left-0 w-44 sm:w-64 h-44 sm:h-64 opacity-20 text-current" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M0 0 L200 0 M0 0 L185 75 M0 0 L145 145 M0 0 L75 185 M0 0 L0 200" />
+            <path d="M40 0 Q35 20 37 15 Q20 30 28 28 Q12 37 15 37 Q0 40 0 40" />
+            <path d="M85 0 Q72 35 78 32 Q48 62 62 62 Q28 76 32 78 Q0 85 0 85" />
+            <path d="M135 0 Q115 55 125 50 Q78 96 96 96 Q45 120 50 125 Q0 135 0 135" />
+            <path d="M185 0 Q158 75 170 68 Q108 132 132 132 Q62 165 68 170 Q0 185 0 185" />
+        </svg>
+        <svg class="pointer-events-none absolute top-0 right-0 w-44 sm:w-64 h-44 sm:h-64 opacity-20 text-current -scale-x-100" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M0 0 L200 0 M0 0 L185 75 M0 0 L145 145 M0 0 L75 185 M0 0 L0 200" />
+            <path d="M40 0 Q35 20 37 15 Q20 30 28 28 Q12 37 15 37 Q0 40 0 40" />
+            <path d="M85 0 Q72 35 78 32 Q48 62 62 62 Q28 76 32 78 Q0 85 0 85" />
+            <path d="M135 0 Q115 55 125 50 Q78 96 96 96 Q45 120 50 125 Q0 135 0 135" />
+            <path d="M185 0 Q158 75 170 68 Q108 132 132 132 Q62 165 68 170 Q0 185 0 185" />
+        </svg>
+
+        <!-- Resplandor cálido de la luz de velas -->
+        <div class="candle-halo pointer-events-none absolute w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] rounded-full"></div>
+
+        <!-- Botón discreto de audio de cajita musical -->
+        <button id="musicbox-toggle" onclick="toggleMusicBox()"
+                class="hidden fixed top-5 left-5 z-30 items-center gap-2 px-3.5 py-2 rounded-full bg-paper/90 backdrop-blur-sm border border-ink/15 text-ink text-xs shadow-sm hover:bg-paperDark transition-all">
+            <span id="musicbox-icon">🕷️</span>
+            <span id="musicbox-label">Cajita musical</span>
+        </button>
+
+        <div class="relative z-10 max-w-xl mx-auto flex flex-col items-center">
+            <p id="hero-date-tag" class="font-hand text-2xl sm:text-3xl text-amberGlow mb-2 tracking-wide transition-colors duration-1000">
+                Una fecha importante en todo el multiverso...
+            </p>
+
+            <h1 id="hero-heading" class="font-editorial text-4xl sm:text-6xl font-semibold tracking-tight leading-tight mb-3 transition-colors duration-1000">
+                Feliz Cumple, <span id="display-name" class="italic text-amberGlow">Majo</span>
+            </h1>
+
+            <p id="candle-instruction" class="text-sm sm:text-base opacity-85 max-w-md mb-8 font-light transition-all duration-700">
+                Pide un deseo y toca cada vela (o usa el botón) para apagarlas. <span class="opacity-75 text-xs block mt-1">(Toca cualquier parte de la pantalla para lanzar telarañas 🕸️)</span>
+            </p>
+
+            <!-- TORTA ARTESANAL ESTILO SPIDER-MAN CON 5 VELAS INTERACTIVAS -->
+            <div class="relative w-72 sm:w-80 pt-14 pb-4 flex flex-col items-center">
+                <div id="candles-row" class="relative z-20 flex items-end justify-center gap-5 sm:gap-6 -mb-2">
+                    <button type="button" onclick="blowCandle(this)" aria-label="Apagar vela 1" class="candle group relative w-3.5 h-14 rounded-t-sm bg-gradient-to-b from-[#FFFDF9] to-[#F3E5D0] shadow-md cursor-pointer focus:outline-none transition-transform hover:scale-105">
+                        <span class="flame"></span>
+                        <span class="smoke"></span>
+                        <span class="block w-0.5 h-2 bg-ink mx-auto -mt-2"></span>
+                        <span class="block w-full h-1.5 bg-terracotta/50 mt-2 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-terracotta/50 mt-2.5 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-terracotta/50 mt-2.5 -skew-y-12"></span>
+                    </button>
+
+                    <button type="button" onclick="blowCandle(this)" aria-label="Apagar vela 2" class="candle group relative w-3.5 h-16 rounded-t-sm bg-gradient-to-b from-[#FFFDF9] to-[#F3E5D0] shadow-md cursor-pointer focus:outline-none transition-transform hover:scale-105">
+                        <span class="flame" style="animation-delay: 0.3s;"></span>
+                        <span class="smoke"></span>
+                        <span class="block w-0.5 h-2 bg-ink mx-auto -mt-2"></span>
+                        <span class="block w-full h-1.5 bg-amberGlow/60 mt-2.5 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-amberGlow/60 mt-3 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-amberGlow/60 mt-3 -skew-y-12"></span>
+                    </button>
+
+                    <button type="button" onclick="blowCandle(this)" aria-label="Apagar vela 3" class="candle group relative w-4 h-18 rounded-t-sm bg-gradient-to-b from-[#FFFDF9] to-[#F3E5D0] shadow-md cursor-pointer focus:outline-none transition-transform hover:scale-105" style="height: 4.5rem;">
+                        <span class="flame" style="animation-delay: 0.6s;"></span>
+                        <span class="smoke"></span>
+                        <span class="block w-0.5 h-2 bg-ink mx-auto -mt-2"></span>
+                        <span class="block w-full h-1.5 bg-terracotta/60 mt-3 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-terracotta/60 mt-3 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-terracotta/60 mt-3 -skew-y-12"></span>
+                    </button>
+
+                    <button type="button" onclick="blowCandle(this)" aria-label="Apagar vela 4" class="candle group relative w-3.5 h-16 rounded-t-sm bg-gradient-to-b from-[#FFFDF9] to-[#F3E5D0] shadow-md cursor-pointer focus:outline-none transition-transform hover:scale-105">
+                        <span class="flame" style="animation-delay: 0.2s;"></span>
+                        <span class="smoke"></span>
+                        <span class="block w-0.5 h-2 bg-ink mx-auto -mt-2"></span>
+                        <span class="block w-full h-1.5 bg-amberGlow/60 mt-2.5 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-amberGlow/60 mt-3 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-amberGlow/60 mt-3 -skew-y-12"></span>
+                    </button>
+
+                    <button type="button" onclick="blowCandle(this)" aria-label="Apagar vela 5" class="candle group relative w-3.5 h-14 rounded-t-sm bg-gradient-to-b from-[#FFFDF9] to-[#F3E5D0] shadow-md cursor-pointer focus:outline-none transition-transform hover:scale-105">
+                        <span class="flame" style="animation-delay: 0.5s;"></span>
+                        <span class="smoke"></span>
+                        <span class="block w-0.5 h-2 bg-ink mx-auto -mt-2"></span>
+                        <span class="block w-full h-1.5 bg-terracotta/50 mt-2 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-terracotta/50 mt-2.5 -skew-y-12"></span>
+                        <span class="block w-full h-1.5 bg-terracotta/50 mt-2.5 -skew-y-12"></span>
+                    </button>
+                </div>
+
+                <!-- Ilustración SVG de la Torta Artesanal Temática Spider-Man -->
+                <svg viewBox="0 0 320 220" class="w-full h-auto drop-shadow-2xl relative z-10" aria-hidden="true">
+                    <ellipse cx="160" cy="202" rx="148" ry="14" fill="#DCE2EC" />
+                    <ellipse cx="160" cy="199" rx="138" ry="10" fill="#F7F9FC" />
+
+                    <rect x="48" y="124" width="224" height="72" rx="14" fill="#1D3557" />
+                    <path d="M48 160 L272 160 M104 124 L104 196 M160 124 L160 196 M216 124 L216 196" stroke="#2B4C7E" stroke-width="1.5" />
+                    <path d="M48 142 Q76 150 104 142 Q132 150 160 142 Q188 150 216 142 Q244 150 272 142" fill="none" stroke="#2B4C7E" stroke-width="1.3" />
+                    <path d="M48 178 Q76 186 104 178 Q132 186 160 178 Q188 186 216 178 Q244 186 272 178" fill="none" stroke="#2B4C7E" stroke-width="1.3" />
+
+                    <path d="M48 132 Q48 120 62 120 L258 120 Q272 120 272 132 L272 142 Q262 152 254 140 Q244 158 234 140 Q222 150 212 139 Q198 160 186 140 Q172 151 160 139 Q146 156 134 140 Q120 150 108 139 Q94 158 82 140 Q70 151 60 140 Q52 148 48 140 Z" fill="#FFFDF9" />
+
+                    <rect x="76" y="68" width="168" height="56" rx="12" fill="#C81D25" />
+                    <path d="M118 68 L118 124 M160 68 L160 124 M202 68 L202 124" stroke="#8E1218" stroke-width="1.4" />
+                    <path d="M76 96 Q97 104 118 96 Q139 104 160 96 Q181 104 202 96 Q223 104 244 96" fill="none" stroke="#8E1218" stroke-width="1.4" />
+
+                    <path d="M76 78 Q76 64 90 64 L230 64 Q244 64 244 78 L244 86 Q234 98 224 84 Q212 102 200 84 Q188 96 176 84 Q162 104 148 84 Q134 96 122 84 Q108 100 96 84 Q84 94 76 84 Z" fill="#FFFDF9" />
+
+                    <g transform="translate(160, 158)">
+                        <ellipse cx="0" cy="0" rx="18" ry="22" fill="#C81D25" stroke="#1E222D" stroke-width="2" />
+                        <path d="M-12 -3 Q-6 -9 -2 -1 Q-6 5 -12 -3 Z" fill="#FFFFFF" stroke="#1E222D" stroke-width="2" />
+                        <path d="M12 -3 Q6 -9 2 -1 Q6 5 12 -3 Z" fill="#FFFFFF" stroke="#1E222D" stroke-width="2" />
+                    </g>
+
+                    <circle cx="94" cy="62" r="5" fill="#1E222D" />
+                    <circle cx="226" cy="62" r="5" fill="#1E222D" />
+                    <circle cx="115" cy="73" r="2" fill="#C81D25" />
+                    <circle cx="145" cy="76" r="2" fill="#1D3557" />
+                    <circle cx="182" cy="72" r="2" fill="#C81D25" />
+                    <circle cx="205" cy="77" r="2" fill="#1D3557" />
+                </svg>
+            </div>
+
+            <!-- Controles interactivos para soplar las velas -->
+            <div id="blow-controls" class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="blowAllCandles()"
+                        class="px-6 py-3 rounded-full bg-terracotta/85 hover:bg-terracotta text-paper border border-white/20 text-sm font-medium shadow-lg backdrop-blur-sm transition-all active:scale-95">
+                    🕸️ Soplar todas las velas
+                </button>
+
+                <button type="button" id="mic-btn" onclick="enableMicBlow()"
+                        class="px-4 py-3 rounded-full bg-white/10 hover:bg-white/15 text-paper/85 border border-white/15 text-xs transition-all"
+                        title="Activa tu micrófono para apagar las velas soplando de verdad">
+                    🎙️ Soplar con microfono
+                </button>
+            </div>
+
+            <!-- Mensaje que aparece al apagar todas las velas -->
+            <div id="wish-revealed-box" class="hidden mt-6 max-w-md mx-auto">
+                <p class="font-hand text-3xl sm:text-4xl text-terracotta mb-2">
+                    🕸️ ¡Espero tu deseo se cumpla, amor! Ahora puedes activar tus poderes aracnidos :)
+                </p>
+                <p class="text-sm text-inkMuted mb-6">
+                    Desliza hacia abajo para escuchar las canciones que me recuerdan a ti, ver tus momentos y abrir tu carta.
+                </p>
+                <a href="#tocadiscos" class="inline-flex flex-col items-center text-terracotta hover:text-terracottaDark transition-colors animate-bounce">
+                    <span class="text-xs uppercase tracking-widest mb-1">Continuar</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENIDO DESBLOQUEADO (SECCIONES 2, 3 Y 4)                           -->
+    <!-- ===================================================================== -->
+    <main id="unlocked-diary" class="transition-opacity duration-1000">
+
+        <!-- ================================================================= -->
+        <!-- SECCIÓN 2: REPRODUCTOR TIPO TOCADISCOS / VINILO ÍNTIMO            -->
+        <!-- ================================================================= -->
+        <section id="tocadiscos" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-ink/10">
+            <div class="max-w-4xl mx-auto fade-section">
+                <div class="text-center mb-12">
+                    <p class="font-hand text-2xl sm:text-3xl text-terracotta">La banda sonora de tu Universo</p>
+                    <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink mt-1">
+                        Canciones que me recuerdan mucho a ti y lo que siento cuando te pienso
+                    </h2>
+                    <p class="text-sm sm:text-base text-inkMuted max-w-lg mx-auto mt-2">
+                        Pon la aguja sobre el vinilo y deja que suene mientras recorres esta pagina.
+                    </p>
+                </div>
+
+                <!-- Caja de madera cálida del Tocadiscos -->
+                <div id="turntable-box" class="bg-[#EFE7DC] rounded-3xl p-6 sm:p-10 shadow-xl border border-ink/10">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+                        <!-- Plato giratorio con disco de vinilo y brazo animado -->
+                        <div class="md:col-span-5 flex justify-center">
+                            <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-2xl bg-[#E1D5C5] p-4 shadow-inner border border-ink/10 flex items-center justify-center">
+                                <div onclick="toggleVinylPlay()" title="Haz clic para reproducir o pausar" class="vinyl-disc relative w-44 h-44 sm:w-52 sm:h-52 rounded-full cursor-pointer flex items-center justify-center">
+                                    <div class="vinyl-grooves absolute inset-2 rounded-full"></div>
+                                    <div class="relative z-10 w-16 h-16 rounded-full bg-terracotta flex flex-col items-center justify-center text-paper text-center p-1 shadow-inner border border-paper/40">
+                                        <span class="font-hand text-xs leading-none font-bold">Majo 🕷️</span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#16181F] mt-1"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Brazo del tocadiscos -->
+                                <div class="tonearm absolute top-3 right-3 w-12 h-36 pointer-events-none z-20">
+                                    <div class="w-7 h-7 rounded-full bg-[#8C7B6B] border-2 border-[#C7B7A6] shadow-md mx-auto"></div>
+                                    <div class="w-1.5 h-24 bg-gradient-to-b from-[#B8A898] to-[#7D6E60] mx-auto -mt-1 rounded-full shadow"></div>
+                                    <div class="w-3.5 h-5 bg-ink rounded-sm mx-auto -mt-1"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Información de la pista, controles y etiquetas manuscritas -->
+                        <div class="md:col-span-7 flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-hand text-xl text-terracotta">Sonando en el tocadiscos:</span>
+                                </div>
+
+                                <h3 id="vinyl-track-title" class="font-editorial text-2xl sm:text-3xl font-bold text-ink mt-2">
+                                    My Favorite Part (feat. Ariana Grande)
+                                </h3>
+                                <p id="vinyl-track-artist" class="font-hand text-xl text-inkMuted">
+                                    Mac Miller
+                                </p>
+                            </div>
+
+                            <!-- Barra de progreso -->
+                            <div class="mt-5">
+                                <input type="range" id="vinyl-progress" value="0" min="0" max="100" step="0.1" class="w-full">
+                                <div class="flex justify-between text-xs text-inkMuted mt-1 font-mono">
+                                    <span id="vinyl-current-time">0:00</span>
+                                    <span id="vinyl-duration-time">0:00</span>
+                                </div>
+                            </div>
+
+                            <!-- Botones físicos estilo retro -->
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4 mt-4">
+                                <button type="button" onclick="prevSong()" aria-label="Canción anterior" class="w-11 h-11 rounded-full bg-paper hover:bg-white border border-ink/15 flex items-center justify-center text-ink shadow-sm transition-transform active:scale-95">
+                                    ⏮
+                                </button>
+
+                                <button type="button" id="vinyl-play-btn" onclick="toggleVinylPlay()" class="px-5 sm:px-6 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-paper font-medium text-sm flex items-center gap-2 shadow-md transition-all active:scale-95">
+                                    <span id="vinyl-play-label">▶ Poner aguja</span>
+                                </button>
+
+                                <button type="button" onclick="nextSong()" aria-label="Siguiente canción" class="w-11 h-11 rounded-full bg-paper hover:bg-white border border-ink/15 flex items-center justify-center text-ink shadow-sm transition-transform active:scale-95">
+                                    ⏭
+                                </button>
+                            </div>
+
+                            <!-- Lista de canciones estilo etiquetas escritas a mano -->
+                            <div class="mt-6 pt-4 border-t border-ink/10">
+                                <div id="vinyl-playlist" class="space-y-2 max-h-44 overflow-y-auto pr-1">
+                                    <!-- Renderizado desde JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECCIÓN 3: TABLERO DE RECUERDOS ESTILO POLAROID VOLTEABLES EN 3D  -->
+        <!-- ================================================================= -->
+        <section id="recuerdos" class="py-20 sm:py-28 px-4 sm:px-6 bg-paperDark/60 border-t border-ink/10 relative overflow-hidden">
+            <div class="max-w-6xl mx-auto fade-section">
+                <div class="mb-14">
+                    <p class="font-hand text-2xl sm:text-3xl text-terracotta">Pequeños momentos en tu red de recuerdos</p>
+                    <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink mt-1">
+                        El Multiverso de ti
+                    </h2>
+                    <p class="text-sm sm:text-base text-inkMuted max-w-xl mt-2">
+                        Toca cualquier Polaroid para darle la vuelta y leer la nota escrita detrás del papel, o ampliala para verla de cerca.
+                    </p>
+                </div>
+
+                <!-- Tablero de Polaroids -->
+                <div id="polaroid-board" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12 pt-4">
+                    <!-- Las tarjetas Polaroid se generan dinámicamente desde JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECCIÓN 4: CARTA ESCRITA A MANO EN PAPEL TEXTURIZADO              -->
+        <!-- ================================================================= -->
+        <section id="carta" class="py-24 sm:py-32 px-4 sm:px-6 border-t border-ink/10">
+            <div class="max-w-2xl mx-auto fade-section">
+                <div class="text-center mb-12">
+                    <p class="font-hand text-2xl sm:text-3xl text-terracotta">Palabras guardadas para hoy</p>
+                    <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ink mt-1">
+                        Una Carta Para Ti, Corazon
+                    </h2>
+                </div>
+
+                <!-- Sobre artesanal cerrado con sello de lacre arácnido -->
+                <div id="artisan-envelope" onclick="breakSealAndOpen()"
+                     class="cursor-pointer group relative bg-[#E7DDCF] rounded-xl h-72 sm:h-80 shadow-xl border border-ink/15 overflow-hidden flex items-center justify-center transition-transform duration-300 hover:scale-[1.01]">
+
+                    <div class="envelope-flap-art absolute inset-x-0 top-0 h-44 bg-[#DDD0BF] shadow-md z-10"></div>
+
+                    <div class="absolute inset-0 pointer-events-none opacity-35"
+                         style="background: linear-gradient(33deg, transparent 49%, rgba(30,34,45,0.22) 50%, transparent 51%), linear-gradient(-33deg, transparent 49%, rgba(30,34,45,0.22) 50%, transparent 51%);">
+                    </div>
+
+                    <div class="relative z-20 flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-full bg-waxRed text-[#F9E5C9] flex items-center justify-center shadow-lg border-4 border-[#841015] group-hover:scale-110 transition-transform">
+                            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                                <ellipse cx="32" cy="36" rx="7" ry="10" />
+                                <circle cx="32" cy="22" r="4.5" />
+                                <path d="M27 25 L14 14 L10 24 M37 25 L50 14 L54 24 M26 30 L10 28 L8 38 M38 30 L54 28 L56 38 M26 36 L12 42 L14 52 M38 36 L52 42 L50 52 M28 42 L18 54 L22 60 M36 42 L46 54 L42 60" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <span class="mt-3 font-hand text-2xl text-ink bg-paper/90 px-4 py-0.5 rounded-full shadow-sm">
+                            Romper el sello y leer
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hoja de papel rayado desplegada -->
+                <div id="handwritten-sheet" class="hidden opacity-0 transform translate-y-6 transition-all duration-700">
+                    <div class="lined-paper rounded-xl p-7 sm:p-12 shadow-2xl border border-ink/15 relative">
+
+                        <div class="washi-tape w-28 h-6 mx-auto -mt-10 mb-6 -rotate-1"></div>
+
+                        <div class="flex justify-between items-baseline mb-6">
+                            <p id="letter-date-display" class="font-hand text-xl text-inkMuted">Hoy, en tus 22 años</p>
+                            <button type="button" onclick="foldLetterBack()" class="text-xs text-inkMuted hover:text-terracotta underline">
+                                Guardar en el sobre
+                            </button>
+                        </div>
+
+                        <h3 id="letter-salutation" class="font-hand text-3xl sm:text-4xl text-terracotta font-semibold mb-6">
+                            Hola Majo,
+                        </h3>
+
+                        <div id="letter-content" class="font-editorial text-lg sm:text-xl leading-[32px] text-ink whitespace-pre-line">Hoy es un día bastante especial e importante, o al menos así lo siento, porque hace 22 años naciste, chillando, toda chiquita y rosita, y ahora negra, mentira.
+
+Hoy es un día bastante bonito y quería hacerte algo especial y diferente, y no encontré mejor manera que hacerte algo del superhéroe que a ti te gusta. No sé qué tan larga o extensa será esta carta, pero está llena de todo lo que siento por ti y de todo lo que deseo que puedas lograr en esta nueva vuelta al sol.
+
+Si estuviese contigo, te cantaría las mañanitas y te pondría vallenato todo el día para que se sintiera que es un día importante y que se debe memorar por lo que es, el día en el que naciste. Te llevaría a la playita para que nades como un bocachico y para que seas feliz.
+
+Hoy no es un día cualquiera, o no al menos para mí. Quién diría que, en tan corto tiempo de vida, porque vas a vivir mínimo 80 años, pudieras lograr tantas cosas. Y una de las más importantes en la vida, ser misionera.
+
+Aún recuerdo cuando me hablabas con tanto anhelo de eso y de lo mucho que lo deseabas. Verte ahora cumpliendo la misión que tienes en este plano hace que mi corazón se ponga chiquito, pues me pone feliz y me reconforta verte lograr lo que te propones, incluso cuando parece que el mundo y el destino estuvieran en tu contra, e incluso cuando dudaste tantas veces. Mira dónde estás ahora.
+
+Ten por seguro que tu yo de pequeña estaría bastante orgullosa de todo lo que has podido lograr hasta el sol de hoy, pues no son pocas cosas. Verte luchar, ir contra todo y contra todos y seguir luchando por tus ideales es algo que siempre he admirado de ti.
+
+A veces me pongo a pensar en el transcurso del tiempo y me parece bastante fugaz, desde aquel momento en el que hablamos por primera vez hasta el día de hoy. Pese a todo, siempre he estado orgulloso de ti y de cada paso que das. Sé el camino por el que has pasado, y Dios también lo sabe. Por eso siempre pienso que Él nunca te ha abandonado.
+
+Me pongo a pensar en tantas cosas, en momentos lindos, como aquel fin de semana que estuve contigo, que la verdad se me hizo sumamente corto y que me habría gustado compartir más, e incluso haber sido menos tímido, pues no sabía muy bien cómo reaccionar, aún te debo una propuesta bonita, pues la mereces.
+
+También pienso en las dificultades, porque sé que todo es un proceso, y ahora más que nunca siento que Dios nunca abandona y que escucha las oraciones. Me escuchó llorar en silencio y pedir por ti cuando estabas mal hace menos de dos semanas, y siento que, de alguna manera, obró por ti y te ayudó a superar cada una de las adversidades.
+
+Me acuerdo de nuestras conversaciones, de tu sonrisa, de tus ojos, tus lunares, tantos que me quedaba perdido contando cada uno, tus cejas perfiladas, que a mi parecer sin perfilar también se veían hermosas, tu pelo que planchabas y que te enojabas cuando no podías planchártelo, de tu acento costeño cuando regañabas a Santi y a tu perro cuando no te hacían caso, y de tantas pequeñas cosas que hacen que seas tú.
+
+Deseo de corazón que Dios te acompañe en cada paso, que te dé fortaleza cuando los días sean difíciles, paciencia, de verdad mucha, cuando las cosas no salgan como esperas, porque sé que te frustras demasiado, y mucha alegría en los pequeños momentos. Que puedas encontrar personas a las que ayudar, corazones con los que conectar y experiencias que te permitan descubrir cosas nuevas, no solamente de los demás, sino también de ti misma.
+
+Espero que nunca pierdas esa sensibilidad, esa manera de sentir y de mirar las cosas, y que la vida te permita seguir encontrando razones para creer en lo bonito que puede ser el mundo, incluso cuando no siempre lo parezca.
+
+Que Dios te bendiga muchísimo, María José. Que cuide de ti, de tu corazón, de tu familia y de cada paso que des en esta misión. Que regreses con el corazón lleno de historias, aprendizajes, amistades y recuerdos que te acompañen por el resto de tu vida.
+
+Y que, mientras tanto, nunca olvides que también mereces todo ese amor, paciencia y bondad que seguramente vas a entregar a tantas personas.
+
+Feliz cumpleaños, Majo de mi corazón.
+
+Agradezco mucho a Dios por haberte concedido la vida y por permitirme hacer parte de tu camino. Espero poder seguir haciendo parte de tu proceso y acompañarte en este largo camino. Que me permitan la vida, Dios y tú seguir caminando a tu lado y ser tu apoyo. De verdad no sabes cuánto me gustaría una vida contigo cuando salgas de tu misión y compartir hasta el fin de mis días junto a ti y tus ocurrencias.
+
+No sabes cuánto me gustaría que hoy fuera un día especialmente bonito para ti, que puedas sonreír mucho, sentirte querida y disfrutar de todas esas pequeñas cosas que hacen que valga la pena celebrar un año más de vida.
+
+Quería escribirte algo bonito, pero, siendo sincero, nunca sé muy bien cómo poner en palabras estas cosas sin sentir que me quedo corto. Supongo que hay sentimientos que simplemente cuesta explicar, y este es uno de ellos.
+
+Cuídate muchísimo, por favor. Que Dios te bendiga, te proteja y te acompañe siempre.
+
+Y que cuando llegue tu próximo cumpleaños, tengas tantas cosas bonitas que recordar que no sepas ni por dónde empezar a contarlas.
+
+Te amo mucho, de verdad, demasiado, no sabes cuanto. Te debo las flores de tu cumple, te las daré cuando regreses.</div>
+
+                        <div class="mt-10 pt-4">
+                            <p id="letter-sign" class="font-hand text-3xl sm:text-4xl text-ink font-bold mt-1">
+                                Santiago el cachaco que no es cachaco.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-4 border-t border-dashed border-ink/20">
+                            <button type="button" id="reveal-ps-btn" onclick="revealPostscript()"
+                                    class="font-hand text-2xl text-terracotta hover:text-terracottaDark underline decoration-dotted">
+                                🕸️ Presiona aqui para leer una pequeña posdata...
+                            </button>
+                            <p id="letter-postscript" class="hidden font-hand text-2xl sm:text-3xl text-ink mt-2 bg-spiderBlue/10 px-4 py-2 rounded-lg">
+                                P.D.: En cualquier universo paralelo, coincidir contigo seguiría siendo lo mejor. &lt;3
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PIE DE PÁGINA ÍNTIMO                                                  -->
+    <!-- ===================================================================== -->
+    <footer class="py-10 text-center border-t border-ink/10 bg-paper">
+        <p class="font-hand text-2xl text-terracotta">Cada detalle es pensado en ti y lo que te gusta 🕷️♥</p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- VISOR AMPLIADO (LIGHTBOX PARA FOTOS Y VIDEOS DE LAS POLAROIDS)        -->
+    <!-- ===================================================================== -->
+    <div id="media-lightbox" onclick="if(event.target === this) closeMediaLightbox()" class="fixed inset-0 z-50 hidden bg-ink/90 backdrop-blur-md flex items-center justify-center p-4">
+        <button type="button" onclick="closeMediaLightbox()" aria-label="Cerrar" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-paper flex items-center justify-center">
+            ✕
+        </button>
+        <div class="max-w-3xl w-full flex flex-col items-center">
+            <div id="lightbox-stage" class="w-full flex justify-center items-center max-h-[75vh]"></div>
+            <p id="lightbox-note" class="font-hand text-2xl sm:text-3xl text-paper mt-4 text-center"></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: VELAS, CAJITA MUSICAL, TOCADISCOS, POLAROIDS Y CARTA      -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ===================================================================
+         * 1. DATOS PERSONALIZABLES (RUTAS PERMANENTES DE MÚSICA Y RECUERDOS)
+         * =================================================================== */
+        let songsList = [
+            {
+                title: "My Favorite Part (feat. Ariana Grande)",
+                artist: "Mac Miller",
+                synthPreset: "birthday",
+                src: "musica/my favorite part.mp3",
+                fallbackSrc: "my favorite part.mp3"
+            },
+            {
+                title: "Puente",
+                artist: "Gustavo Cerati",
+                synthPreset: "waltz",
+                src: "musica/puente.mp3",
+                fallbackSrc: "puente.mp3"
+            },
+            {
+                title: "Me and You",
+                artist: "Lil Peep",
+                synthPreset: "lullaby",
+                src: "musica/me and u.mp3",
+                fallbackSrc: "me and u.mp3"
+            },
+            {
+                title: "Lifetime",
+                artist: "Justin Bieber",
+                synthPreset: "birthday",
+                src: "musica/lifetime.mp3",
+                fallbackSrc: "lifetime.mp3"
+            }
+        ];
+
+        let polaroidMemories = [
+            {
+                type: "image",
+                src: "recuerdos/Peque.jpg",
+                fallbackSrc: "Peque.jpg",
+                frontCaption: "Tirando rostro y facha con ese sombrero",
+                backDate: "Mini Majo",
+                backNote: "Tirando rostro y facha con ese sombrero. Desde chiquita ya cargabas con la mejor facha de toda la Costa.",
+                tilt: "-rotate-2"
+            },
+            {
+                type: "video",
+                src: "recuerdos/2.mp4",
+                fallbackSrc: "2.mp4",
+                frontCaption: "Comiendo mocos, pura proteína",
+                backDate: "Momento épico",
+                backNote: "Comiendo mocos, pura proteina. Te ves genial incluso en tus locuras.",
+                tilt: "rotate-1"
+            },
+            {
+                type: "image",
+                src: "recuerdos/Majo y Santi.jpg",
+                fallbackSrc: "Majo y Santi.jpg",
+                frontCaption: "Aunque hagan pucheros se ven bien tiernos los dos",
+                backDate: "Majo y Santi",
+                backNote: "Aunque hagan pucheros se ven bien tiernos los dos. De mis fotos favoritas de ustedes.",
+                tilt: "-rotate-1"
+            },
+            {
+                type: "video",
+                src: "recuerdos/1.mp4",
+                fallbackSrc: "1.mp4",
+                frontCaption: "Nunca dejas de ser tú",
+                backDate: "Tu esencia única",
+                backNote: "Nunca dejes de ser tú. Esa espontaneidad y alegría tuya es lo más lindo de ti.",
+                tilt: "rotate-2"
+            }
+        ];
+
+        /* ===================================================================
+         * 2. MELODÍAS ARTESANALES CON WEB AUDIO API
+         * =================================================================== */
+        let audioCtx = null;
+        let musicBoxInterval = null;
+        let isMusicBoxPlaying = false;
+        let activeSynthPreset = "birthday";
+
+        const synthMelodies = {
+            birthday: [
+                { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 293.66, d: 550 }, { f: 261.63, d: 550 }, { f: 349.23, d: 550 }, { f: 329.63, d: 950 },
+                { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 293.66, d: 550 }, { f: 261.63, d: 550 }, { f: 392.00, d: 550 }, { f: 349.23, d: 950 },
+                { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 523.25, d: 550 }, { f: 440.00, d: 550 }, { f: 349.23, d: 550 }, { f: 329.63, d: 550 }, { f: 293.66, d: 850 },
+                { f: 466.16, d: 350 }, { f: 466.16, d: 200 }, { f: 440.00, d: 550 }, { f: 349.23, d: 550 }, { f: 392.00, d: 550 }, { f: 349.23, d: 1100 }
+            ],
+            waltz: [
+                { f: 329.63, d: 450 }, { f: 392.00, d: 450 }, { f: 493.88, d: 650 },
+                { f: 440.00, d: 450 }, { f: 392.00, d: 450 }, { f: 329.63, d: 650 },
+                { f: 293.66, d: 450 }, { f: 349.23, d: 450 }, { f: 440.00, d: 650 },
+                { f: 392.00, d: 900 }
+            ],
+            lullaby: [
+                { f: 329.63, d: 380 }, { f: 329.63, d: 380 }, { f: 392.00, d: 780 },
+                { f: 329.63, d: 380 }, { f: 329.63, d: 380 }, { f: 392.00, d: 780 },
+                { f: 329.63, d: 380 }, { f: 392.00, d: 380 }, { f: 523.25, d: 550 }, { f: 493.88, d: 550 },
+                { f: 440.00, d: 550 }, { f: 440.00, d: 550 }, { f: 392.00, d: 900 }
+            ]
+        };
+
+        function playMusicBoxNote(freq, durationMs) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + (durationMs / 1000) * 1.35);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + (durationMs / 1000) * 1.4);
+        }
+
+        function startMusicBox(preset = activeSynthPreset) {
+            if (isMusicBoxPlaying) stopMusicBox();
+            activeSynthPreset = preset || "birthday";
+            isMusicBoxPlaying = true;
+            updateMusicBoxButton();
+
+            const notes = synthMelodies[activeSynthPreset] || synthMelodies.birthday;
+            let noteIdx = 0;
+            function step() {
+                if (!isMusicBoxPlaying) return;
+                const note = notes[noteIdx];
+                playMusicBoxNote(note.f, note.d);
+                noteIdx = (noteIdx + 1) % notes.length;
+                const pauseExtra = noteIdx === 0 ? 1100 : 80;
+                musicBoxInterval = setTimeout(step, note.d + pauseExtra);
+            }
+            step();
+        }
+
+        function stopMusicBox() {
+            isMusicBoxPlaying = false;
+            clearTimeout(musicBoxInterval);
+            updateMusicBoxButton();
+        }
+
+        function toggleMusicBox() {
+            if (isMusicBoxPlaying) {
+                stopMusicBox();
+            } else {
+                if (!vinylAudio.paused) {
+                    vinylAudio.pause();
+                    document.getElementById('turntable-box').classList.remove('turntable-playing');
+                    document.getElementById('vinyl-play-label').textContent = '▶ Poner aguja';
+                }
+                startMusicBox();
+            }
+        }
+
+        function updateMusicBoxButton() {
+            const btn = document.getElementById('musicbox-toggle');
+            const label = document.getElementById('musicbox-label');
+            btn.classList.remove('hidden');
+            btn.classList.add('inline-flex');
+            label.textContent = isMusicBoxPlaying ? 'Pausar cajita' : 'Cajita musical';
+        }
+
+        /* ===================================================================
+         * 3. INTERACCIÓN DE LAS VELAS DE LA TORTA
+         * =================================================================== */
+        let wishCompleted = false;
+
+        function blowCandle(candleEl) {
+            if (candleEl.classList.contains('extinguished')) return;
+            candleEl.classList.add('extinguished');
+            checkAllCandlesExtinguished();
+        }
+
+        function blowAllCandles() {
+            const candles = document.querySelectorAll('#candles-row .candle');
+            candles.forEach((candle, idx) => {
+                setTimeout(() => {
+                    candle.classList.add('extinguished');
+                    checkAllCandlesExtinguished();
+                }, idx * 140);
+            });
+        }
+
+        function checkAllCandlesExtinguished() {
+            if (wishCompleted) return;
+            const remaining = document.querySelectorAll('#candles-row .candle:not(.extinguished)');
+            if (remaining.length === 0) {
+                wishCompleted = true;
+                celebrateWish();
+            }
+        }
+
+        function celebrateWish() {
+            const hero = document.getElementById('candle-hero');
+            const instruction = document.getElementById('candle-instruction');
+            const blowControls = document.getElementById('blow-controls');
+            const wishBox = document.getElementById('wish-revealed-box');
+            const dateTag = document.getElementById('hero-date-tag');
+
+            setTimeout(() => {
+                hero.classList.remove('lit-mode');
+                hero.classList.add('wished-mode');
+                dateTag.classList.remove('text-amberGlow');
+                dateTag.classList.add('text-terracotta');
+
+                instruction.classList.add('hidden');
+                blowControls.classList.add('hidden');
+                wishBox.classList.remove('hidden');
+
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 75,
+                        spread: 80,
+                        origin: { y: 0.55 },
+                        colors: ['#C81D25', '#1D3557', '#E6A145', '#457B9D', '#FFFDF9']
+                    });
+                }
+
+                startMusicBox();
+            }, 450);
+        }
+
+        async function enableMicBlow() {
+            const micBtn = document.getElementById('mic-btn');
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                micBtn.textContent = '🌬️ ¡Sopla hacia el micrófono!';
+                micBtn.classList.add('border-amberGlow', 'text-amberGlow');
+
+                const micCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const source = micCtx.createMediaStreamSource(stream);
+                const analyser = micCtx.createAnalyser();
+                analyser.fftSize = 256;
+                source.connect(analyser);
+
+                const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+                function detectBlow() {
+                    if (wishCompleted) {
+                        stream.getTracks().forEach(t => t.stop());
+                        return;
+                    }
+                    analyser.getByteFrequencyData(dataArray);
+                    let lowSum = 0;
+                    for (let i = 0; i < 15; i++) lowSum += dataArray[i];
+                    const avg = lowSum / 15;
+
+                    if (avg > 115) {
+                        const litCandles = document.querySelectorAll('#candles-row .candle:not(.extinguished)');
+                        if (litCandles.length > 0) {
+                            blowCandle(litCandles[0]);
+                        }
+                    }
+                    requestAnimationFrame(detectBlow);
+                }
+                detectBlow();
+            } catch (err) {
+                micBtn.textContent = 'Toca las velas para apagarlas';
+            }
+        }
+
+        /* ===================================================================
+         * 4. REPRODUCTOR TIPO TOCADISCOS / VINILO
+         * =================================================================== */
+        const vinylAudio = new Audio();
+        let currentSongIdx = 0;
+
+        const turntableBox = document.getElementById('turntable-box');
+        const vinylPlayLabel = document.getElementById('vinyl-play-label');
+        const vinylProgress = document.getElementById('vinyl-progress');
+
+        function formatClock(sec) {
+            if (isNaN(sec) || !isFinite(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function selectSong(index, autoPlay = false) {
+            currentSongIdx = index;
+            const song = songsList[index];
+
+            document.getElementById('vinyl-track-title').textContent = song.title;
+            document.getElementById('vinyl-track-artist').textContent = song.artist;
+
+            vinylAudio.pause();
+            delete vinylAudio.dataset.triedFallback;
+            stopMusicBox();
+
+            if (song.src) {
+                vinylAudio.src = song.src;
+            } else {
+                vinylAudio.removeAttribute('src');
+            }
+
+            renderVinylPlaylist();
+
+            if (autoPlay) {
+                toggleVinylPlay();
+            } else {
+                turntableBox.classList.remove('turntable-playing');
+                vinylPlayLabel.textContent = '▶ Poner aguja';
+            }
+        }
+
+        function toggleVinylPlay() {
+            const song = songsList[currentSongIdx];
+
+            if (!song.src) {
+                if (isMusicBoxPlaying) {
+                    stopMusicBox();
+                    turntableBox.classList.remove('turntable-playing');
+                    vinylPlayLabel.textContent = '▶ Poner aguja';
+                } else {
+                    vinylAudio.pause();
+                    startMusicBox(song.synthPreset || "birthday");
+                    turntableBox.classList.add('turntable-playing');
+                    vinylPlayLabel.textContent = '❚❚ Levantar aguja';
+                }
+                return;
+            }
+
+            if (vinylAudio.paused) {
+                stopMusicBox();
+                vinylAudio.play().then(() => {
+                    turntableBox.classList.add('turntable-playing');
+                    vinylPlayLabel.textContent = '❚❚ Levantar aguja';
+                }).catch(() => {
+                    if (song.fallbackSrc && !vinylAudio.dataset.triedFallback) {
+                        vinylAudio.dataset.triedFallback = "true";
+                        vinylAudio.src = song.fallbackSrc;
+                        vinylAudio.play().then(() => {
+                            turntableBox.classList.add('turntable-playing');
+                            vinylPlayLabel.textContent = '❚❚ Levantar aguja';
+                        }).catch(() => {
+                            startMusicBox(song.synthPreset || "birthday");
+                            turntableBox.classList.add('turntable-playing');
+                            vinylPlayLabel.textContent = '❚❚ Levantar aguja';
+                        });
+                    } else {
+                        startMusicBox(song.synthPreset || "birthday");
+                        turntableBox.classList.add('turntable-playing');
+                        vinylPlayLabel.textContent = '❚❚ Levantar aguja';
+                    }
+                });
+            } else {
+                vinylAudio.pause();
+                turntableBox.classList.remove('turntable-playing');
+                vinylPlayLabel.textContent = '▶ Poner aguja';
+            }
+        }
+
+        function prevSong() {
+            const nextIdx = (currentSongIdx - 1 + songsList.length) % songsList.length;
+            selectSong(nextIdx, true);
+        }
+
+        function nextSong() {
+            const nextIdx = (currentSongIdx + 1) % songsList.length;
+            selectSong(nextIdx, true);
+        }
+
+        vinylAudio.addEventListener('timeupdate', () => {
+            if (vinylAudio.duration) {
+                vinylProgress.value = (vinylAudio.currentTime / vinylAudio.duration) * 100;
+                document.getElementById('vinyl-current-time').textContent = formatClock(vinylAudio.currentTime);
+                document.getElementById('vinyl-duration-time').textContent = formatClock(vinylAudio.duration);
+            }
+        });
+
+        vinylAudio.addEventListener('ended', nextSong);
+
+        vinylProgress.addEventListener('input', () => {
+            if (vinylAudio.duration) {
+                vinylAudio.currentTime = (vinylProgress.value / 100) * vinylAudio.duration;
+            }
+        });
+
+        function renderVinylPlaylist() {
+            const container = document.getElementById('vinyl-playlist');
+            container.innerHTML = '';
+
+            songsList.forEach((song, idx) => {
+                const isSelected = idx === currentSongIdx;
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.onclick = () => selectSong(idx, true);
+                row.className = `w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-left transition-all ${
+                    isSelected
+                    ? 'bg-paper border border-terracotta/40 shadow-xs'
+                    : 'hover:bg-paper/60'
+                }`;
+
+                row.innerHTML = `
+                    <div class="truncate pr-2">
+                        <p class="font-hand text-xl leading-tight text-ink truncate">${idx + 1}. ${song.title}</p>
+                        <p class="text-xs text-inkMuted truncate">${song.artist}</p>
+                    </div>
+                    <span class="text-xs font-medium text-terracotta shrink-0">
+                        ${isSelected ? '● En plato' : 'Escuchar'}
+                    </span>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        /* ===================================================================
+         * 5. TABLERO DE POLAROIDS VOLTEABLES EN 3D Y LIGHTBOX
+         * =================================================================== */
+        function renderPolaroids() {
+            const board = document.getElementById('polaroid-board');
+            if (!board) return;
+            board.innerHTML = '';
+
+            polaroidMemories.forEach((item, index) => {
+                const scene = document.createElement('div');
+                scene.className = `polaroid-scene h-[360px] sm:h-[400px] cursor-pointer ${item.tilt || ''}`;
+                scene.onclick = (e) => {
+                    if (e.target.closest('button')) return;
+                    scene.classList.toggle('flipped');
+                };
+
+                const tapeClass = index % 2 === 0 ? 'washi-tape -rotate-2' : 'washi-tape-blue rotate-2';
+                const resolvedSrc = item.resolvedSrc || item.src;
+
+                const mediaHtml = item.type === 'video'
+                    ? `
+                        <video src="${resolvedSrc}" muted loop playsinline preload="metadata"
+                               class="w-full h-full object-cover"
+                               onmouseenter="this.play().catch(()=>{})"
+                               onmouseleave="this.pause()"
+                               onerror="handleMediaLoadError(this, ${index})"></video>
+                        <button type="button" onclick="openMediaLightbox(${index}); event.stopPropagation();"
+                                aria-label="Reproducir video con sonido"
+                                class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-terracotta/90 hover:bg-terracotta text-paper flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+                            ▶
+                        </button>
+                      `
+                    : `
+                        <img src="${resolvedSrc}" alt="${item.frontCaption}"
+                             class="w-full h-full object-cover"
+                             onerror="handleMediaLoadError(this, ${index})">
+                      `;
+
+                scene.innerHTML = `
+                    <div class="polaroid-inner">
+                        <!-- Cara Frontal -->
+                        <div class="polaroid-face absolute inset-0 bg-[#FFFDF9] p-3.5 pb-4 rounded-sm shadow-xl border border-ink/10 flex flex-col">
+                            <div class="${tapeClass} w-24 h-6 mx-auto -mt-6 mb-2 shrink-0"></div>
+
+                            <div class="relative flex-1 min-h-0 w-full bg-[#EFE7DC] overflow-hidden rounded-xs">
+                                ${mediaHtml}
+
+                                <button type="button" onclick="openMediaLightbox(${index}); event.stopPropagation();"
+                                        title="Ver en grande"
+                                        class="absolute top-2 right-2 w-8 h-8 rounded-full bg-ink/55 hover:bg-ink/80 text-paper text-xs flex items-center justify-center backdrop-blur-xs">
+                                    ⤢
+                                </button>
+                            </div>
+
+                            <div class="pt-3 flex items-end justify-between gap-2 shrink-0">
+                                <p class="font-hand text-xl sm:text-2xl leading-snug text-ink line-clamp-2">
+                                    ${item.frontCaption}
+                                </p>
+                                <span class="text-[11px] text-terracotta shrink-0 font-medium">↻ girar</span>
+                            </div>
+                        </div>
+
+                        <!-- Cara Trasera (Nota manuscrita detrás de la Polaroid) -->
+                        <div class="polaroid-face polaroid-back absolute inset-0 p-6 rounded-sm shadow-xl border border-ink/15 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-ink/10 pb-2 mb-4">
+                                    <span class="font-hand text-xl text-terracotta font-semibold">${item.backDate || 'Recuerdo'}</span>
+                                    <span class="text-xs text-inkMuted">🕷️</span>
+                                </div>
+                                <p class="font-hand text-2xl sm:text-3xl leading-relaxed text-ink overflow-y-auto max-h-56">
+                                    "${item.backNote}"
+                                </p>
+                            </div>
+
+                            <div class="pt-3 border-t border-dashed border-ink/15 flex items-center justify-between">
+                                <button type="button" onclick="openMediaLightbox(${index}); event.stopPropagation();"
+                                        class="text-xs font-medium text-terracotta hover:underline">
+                                    Ver recuerdo completo →
+                                </button>
+                                <span class="text-[11px] text-inkMuted">↻ volver</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                board.appendChild(scene);
+            });
+        }
+
+        function handleMediaLoadError(el, index) {
+            const item = polaroidMemories[index];
+            if (item && item.fallbackSrc && !el.dataset.triedFallback) {
+                el.dataset.triedFallback = 'true';
+                el.src = item.fallbackSrc;
+                item.resolvedSrc = item.fallbackSrc;
+            }
+        }
+
+        function openMediaLightbox(index) {
+            const item = polaroidMemories[index];
+            if (!item) return;
+
+            const lightbox = document.getElementById('media-lightbox');
+            const stage = document.getElementById('lightbox-stage');
+            const note = document.getElementById('lightbox-note');
+            const mediaSrc = item.resolvedSrc || item.src;
+
+            stage.innerHTML = '';
+            if (item.type === 'video') {
+                const video = document.createElement('video');
+                video.src = mediaSrc;
+                video.controls = true;
+                video.autoplay = true;
+                video.playsInline = true;
+                video.className = 'max-h-[72vh] max-w-full rounded-xl shadow-2xl bg-black';
+                stage.appendChild(video);
+            } else {
+                const img = document.createElement('img');
+                img.src = mediaSrc;
+                img.alt = item.frontCaption;
+                img.className = 'max-h-[72vh] max-w-full rounded-xl shadow-2xl object-contain';
+                stage.appendChild(img);
+            }
+
+            note.textContent = item.frontCaption;
+            lightbox.classList.remove('hidden');
+        }
+
+        function closeMediaLightbox() {
+            const lightbox = document.getElementById('media-lightbox');
+            const stage = document.getElementById('lightbox-stage');
+            const activeVideo = stage.querySelector('video');
+            if (activeVideo) activeVideo.pause();
+            stage.innerHTML = '';
+            lightbox.classList.add('hidden');
+        }
+
+        /* ===================================================================
+         * 6. SOBRE CON SELLO DE LACRE Y CARTA MANUSCRITA
+         * =================================================================== */
+        function breakSealAndOpen() {
+            const envelope = document.getElementById('artisan-envelope');
+            const sheet = document.getElementById('handwritten-sheet');
+
+            envelope.classList.add('envelope-opened');
+            setTimeout(() => {
+                envelope.classList.add('hidden');
+                sheet.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    sheet.classList.remove('opacity-0', 'translate-y-6');
+                });
+            }, 420);
+        }
+
+        function foldLetterBack() {
+            const envelope = document.getElementById('artisan-envelope');
+            const sheet = document.getElementById('handwritten-sheet');
+
+            sheet.classList.add('opacity-0', 'translate-y-6');
+            setTimeout(() => {
+                sheet.classList.add('hidden');
+                envelope.classList.remove('hidden', 'envelope-opened');
+            }, 350);
+        }
+
+        function revealPostscript() {
+            const btn = document.getElementById('reveal-ps-btn');
+            const ps = document.getElementById('letter-postscript');
+            btn.classList.add('hidden');
+            ps.classList.remove('hidden');
+        }
+
+        /* ===================================================================
+         * 7. LANZATELARAÑAS INTERACTIVO AL TOCAR / HACER CLIC (THWIP!)
+         * =================================================================== */
+        (function initWebShooter() {
+            const canvas = document.getElementById('web-shooter-canvas');
+            const ctx = canvas.getContext('2d');
+            let webs = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function shootWeb(targetX, targetY) {
+                const fromLeft = targetX < window.innerWidth / 2;
+                const startX = fromLeft ? 0 : window.innerWidth;
+                const startY = window.innerHeight;
+
+                webs.push({
+                    startX,
+                    startY,
+                    targetX,
+                    targetY,
+                    progress: 0,
+                    alpha: 0.78
+                });
+            }
+
+            window.addEventListener('pointerdown', (e) => {
+                shootWeb(e.clientX, e.clientY);
+            });
+
+            function drawWebs() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = webs.length - 1; i >= 0; i--) {
+                    const w = webs[i];
+                    if (w.progress < 1) {
+                        w.progress = Math.min(1, w.progress + 0.14);
+                    } else {
+                        w.alpha -= 0.016;
+                    }
+
+                    if (w.alpha <= 0) {
+                        webs.splice(i, 1);
+                        continue;
+                    }
+
+                    const curX = w.startX + (w.targetX - w.startX) * w.progress;
+                    const curY = w.startY + (w.targetY - w.startY) * w.progress;
+
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(200, 29, 37, ${w.alpha * 0.55})`;
+                    ctx.lineWidth = 1.6;
+
+                    ctx.beginPath();
+                    ctx.moveTo(w.startX, w.startY);
+                    ctx.quadraticCurveTo(
+                        (w.startX + curX) / 2 - 14,
+                        (w.startY + curY) / 2 - 18,
+                        curX,
+                        curY
+                    );
+                    ctx.stroke();
+
+                    ctx.strokeStyle = `rgba(255, 253, 249, ${w.alpha * 0.85})`;
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(w.startX, w.startY);
+                    ctx.quadraticCurveTo(
+                        (w.startX + curX) / 2 + 12,
+                        (w.startY + curY) / 2 + 10,
+                        curX,
+                        curY
+                    );
+                    ctx.stroke();
+
+                    if (w.progress >= 0.9) {
+                        ctx.strokeStyle = `rgba(200, 29, 37, ${w.alpha * 0.65})`;
+                        ctx.lineWidth = 1.2;
+                        const r = 14;
+                        for (let a = 0; a < 6; a++) {
+                            const angle = (Math.PI / 3) * a;
+                            ctx.beginPath();
+                            ctx.moveTo(w.targetX, w.targetY);
+                            ctx.lineTo(w.targetX + Math.cos(angle) * r, w.targetY + Math.sin(angle) * r);
+                            ctx.stroke();
+                        }
+                    }
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(drawWebs);
+            }
+            drawWebs();
+        })();
+
+        /* ===================================================================
+         * 8. INICIALIZACIÓN Y REVELADO SUAVE DE SECCIONES
+         * =================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            selectSong(0, false);
+            renderPolaroids();
+
+            const fadeSections = document.querySelectorAll('.fade-section');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                fadeSections.forEach(sec => observer.observe(sec));
+            } else {
+                fadeSections.forEach(sec => sec.classList.add('visible'));
+            }
+        });
+    </script>
+</body>
+</html>
